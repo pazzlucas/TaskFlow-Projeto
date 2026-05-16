@@ -1,18 +1,25 @@
+from datetime import datetime
+
 class TaskFlowAPI:
     def __init__(self):
-        # Simula o banco de dados de tarefas em uma lista
         self.tasks = []
         self.next_id = 1
 
-    def create_task(self, title, description):
+    def create_task(self, title, description, deadline_date=None):
         if not title:
             raise ValueError("O título da tarefa não pode ser vazio.")
+        
+        if deadline_date:
+            parsed_date = datetime.strptime(deadline_date, "%Y-%m-%d")
+            if parsed_date.date() < datetime.today().date():
+                raise ValueError("A data de prazo final não pode ser retroativa.")
         
         task = {
             "id": self.next_id,
             "title": title,
             "description": description,
-            "status": "To Do"  # Toda tarefa logística começa na coluna "A Fazer"
+            "status": "To Do",
+            "deadline": deadline_date
         }
         self.tasks.append(task)
         self.next_id += 1
@@ -24,7 +31,7 @@ class TaskFlowAPI:
     def update_status(self, task_id, new_status):
         valid_statuses = ["To Do", "In Progress", "Done"]
         if new_status not in valid_statuses:
-            raise ValueError("Status inválido para o fluxo Scrumban.")
+            raise ValueError("Status inválido.")
             
         for task in self.tasks:
             if task["id"] == task_id:

@@ -12,6 +12,3 @@ O **TaskFlow** é uma solução de software desenvolvida pela *TechFlow Solution
 O projeto foi conduzido utilizando a abordagem híbrida **Scrumban** (Scrum + Kanban):
 * **Scrum:** Divisão de entregas em ciclos focados para geração de valor rápido.
 * **Kanban:** Uso do quadro visual (*GitHub Projects*) dividido nas colunas *A Fazer (To Do)*, *Em Progresso (In Progress)* e *Concluído (Done)* para evitar gargalos operacionais e limitar o trabalho em execução.
-
----
-*Projeto desenvolvido para fins acadêmicos de Engenharia de Software.*
